@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Quản Lý Học Tập Duy Phạm</title>
-    <!-- PHẦN 1: CSS TRANG TRÍ CHO ĐẸP (Thầy nhìn sẽ thích) -->
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
         .khung { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
@@ -31,7 +30,6 @@
     <div class="khung">
         <h2>2. Ghi Chú Buổi Học</h2>
         <select id="chonMonHoc">
-            <!-- Danh sách môn học sẽ hiện ở đây để chọn -->
         </select>
         <input type="date" id="ngayHoc">
         <input type="number" id="thoiLuong" placeholder="Thời gian học (Giờ)">
@@ -173,17 +171,13 @@
                             <button class="xoa" onclick="xoaTienDo(${mon.id}, ${buoiHoc.idTienDo})">Xóa buổi học</button>
                         </div>
                     `;
-                }
-
-               
+                } 
                 let trangThaiHT = "";
                 if (tongGioDaHoc >= mon.mucTieu) {
                     trangThaiHT = `<span class="dat-muc-tieu">ĐÃ ĐẠT MỤC TIÊU 🎉</span>`;
                 } else {
                     trangThaiHT = `<span class="chua-dat">CHƯA ĐẠT (Còn thiếu ${mon.mucTieu - tongGioDaHoc} giờ)</span>`;
-                }
-
-               
+                } 
                 vungHienThi.innerHTML += `
                     <div class="mon-hoc">
                         <h3>📚 ${mon.tenMon} <button class="xoa" onclick="xoaMonHoc(${mon.id})">Xóa môn này</button></h3>
@@ -196,10 +190,7 @@
                 `;
             }
         }
-
-      
         veRaManHinh();
-
     </script>
 </body>
 </html>
