@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Quản Lý Học Tập Gà Mờ</title>
+    <title>Quản Lý Học Tập Duy Phạm</title>
     <!-- PHẦN 1: CSS TRANG TRÍ CHO ĐẸP (Thầy nhìn sẽ thích) -->
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
@@ -22,16 +22,12 @@
 <body>
 
     <h1>ỨNG DỤNG THEO DÕI HỌC TẬP</h1>
-
-    <!-- KHUNG 1: THÊM MÔN HỌC & MỤC TIÊU -->
     <div class="khung">
         <h2>1. Thêm Môn Học & Mục Tiêu Tháng</h2>
         <input type="text" id="tenMon" placeholder="Tên môn học (VD: Toán)">
         <input type="number" id="mucTieu" placeholder="Mục tiêu tháng (số giờ)">
         <button onclick="themMonHoc()">+ Thêm Môn Học</button>
     </div>
-
-    <!-- KHUNG 2: THÊM TIẾN ĐỘ HỌC TẬP (NHẬT KÝ HỌC) -->
     <div class="khung">
         <h2>2. Ghi Chú Buổi Học</h2>
         <select id="chonMonHoc">
@@ -43,34 +39,21 @@
         <input type="text" id="ghiChu" placeholder="Ghi chú thêm">
         <button onclick="themTienDo()">+ Lưu Buổi Học</button>
     </div>
-
-    <!-- KHUNG 3: HIỂN THỊ TOÀN BỘ KẾT QUẢ -->
     <div class="khung">
         <h2>3. Bảng Theo Dõi Tiến Độ</h2>
         <div id="hienThiDuLieu">
-            <!-- Mọi thứ sẽ được vẽ ra đây -->
         </div>
     </div>
-
-    <!-- PHẦN 2: LOGIC LẬP TRÌNH BẰNG JAVASCRIPT -->
     <script>
-        // --- 1. CHUẨN BỊ DỮ LIỆU ---
-        // Cấu trúc dữ liệu: Mảng chứa các "Môn học". Mỗi môn học lại chứa 1 mảng "Tiến độ"
         let duLieuHocTap = []; 
-
-        // Lấy từ LocalStorage ra
         let duLieuCu = localStorage.getItem("khoHocTap");
         if (duLieuCu !== null) {
             duLieuHocTap = JSON.parse(duLieuCu);
         }
-
-        // --- 2. HÀM LƯU VÀ HIỂN THỊ (Dùng chung cho mọi chức năng) ---
         function luuVaHienThi() {
             localStorage.setItem("khoHocTap", JSON.stringify(duLieuHocTap));
             veRaManHinh();
         }
-
-        // --- 3. CHỨC NĂNG: QUẢN LÝ MÔN HỌC ---
         function themMonHoc() {
             let ten = document.getElementById("tenMon").value;
             let mucTieuGio = document.getElementById("mucTieu").value;
@@ -80,17 +63,14 @@
                 return;
             }
 
-            // Tạo 1 gói dữ liệu môn học
             let monMoi = {
-                id: Date.now(), // Dùng thời gian hiện tại làm ID cho khỏi trùng
+                id: Date.now(), 
                 tenMon: ten,
                 mucTieu: Number(mucTieuGio),
-                danhSachTienDo: [] // Chỗ này để chứa các buổi học sau này
+                danhSachTienDo: []
             };
 
-            duLieuHocTap.push(monMoi); // Nhét vào mảng lớn
-            
-            // Xóa trắng ô nhập
+            duLieuHocTap.push(monMoi); 
             document.getElementById("tenMon").value = "";
             document.getElementById("mucTieu").value = "";
             
@@ -99,7 +79,6 @@
 
         function xoaMonHoc(idXoa) {
             if(confirm("Bạn có chắc xóa toàn bộ môn này và lịch sử học?")) {
-                // Điệp khúc vòng lặp tìm môn học có ID trùng để xóa
                 for (let i = 0; i < duLieuHocTap.length; i++) {
                     if (duLieuHocTap[i].id === idXoa) {
                         duLieuHocTap.splice(i, 1);
@@ -110,7 +89,6 @@
             }
         }
 
-        // --- 4. CHỨC NĂNG: QUẢN LÝ TIẾN ĐỘ ---
         function themTienDo() {
             let idMon = document.getElementById("chonMonHoc").value;
             let ngay = document.getElementById("ngayHoc").value;
@@ -130,17 +108,14 @@
                 noiDung: noiDung,
                 ghiChu: ghiChu
             };
-
-            // Tìm xem người dùng đang muốn thêm vào môn học nào
             for (let i = 0; i < duLieuHocTap.length; i++) {
-                // Biến idMon đang là chữ (String), ép sang số (Number) để so sánh
+
                 if (duLieuHocTap[i].id === Number(idMon)) { 
                     duLieuHocTap[i].danhSachTienDo.push(buoiHocMoi);
                     break;
                 }
             }
 
-            // Xóa trắng ô nhập
             document.getElementById("thoiLuong").value = "";
             document.getElementById("noiDung").value = "";
             document.getElementById("ghiChu").value = "";
@@ -166,30 +141,28 @@
             }
         }
 
-        // --- 5. HÀM QUAN TRỌNG NHẤT: VẼ GIAO DIỆN ---
         function veRaManHinh() {
             let vungHienThi = document.getElementById("hienThiDuLieu");
             let theSelectBox = document.getElementById("chonMonHoc");
             
-            vungHienThi.innerHTML = ""; // Xóa trắng để vẽ lại
+            vungHienThi.innerHTML = ""; 
             theSelectBox.innerHTML = '<option value="">-- Chọn môn học --</option>';
 
-            // Lặp qua từng môn học
+           
             for (let i = 0; i < duLieuHocTap.length; i++) {
                 let mon = duLieuHocTap[i];
 
-                // 1. Thêm môn học vào ô Select box (chỗ nhập nhật ký học)
                 theSelectBox.innerHTML += `<option value="${mon.id}">${mon.tenMon}</option>`;
 
-                // 2. Tính tổng số giờ đã học của môn này
+               
                 let tongGioDaHoc = 0;
-                let htmlCacBuoiHoc = ""; // Biến chứa mã HTML của các buổi học
+                let htmlCacBuoiHoc = ""; 
 
                 for(let j = 0; j < mon.danhSachTienDo.length; j++) {
                     let buoiHoc = mon.danhSachTienDo[j];
                     tongGioDaHoc = tongGioDaHoc + buoiHoc.thoiLuong;
                     
-                    // Vẽ HTML cho từng buổi học
+                   
                     htmlCacBuoiHoc += `
                         <div class="tien-do">
                             <strong>Ngày:</strong> ${buoiHoc.ngay} | 
@@ -202,7 +175,7 @@
                     `;
                 }
 
-                // 3. Đánh giá xem đã đạt mục tiêu chưa
+               
                 let trangThaiHT = "";
                 if (tongGioDaHoc >= mon.mucTieu) {
                     trangThaiHT = `<span class="dat-muc-tieu">ĐÃ ĐẠT MỤC TIÊU 🎉</span>`;
@@ -210,7 +183,7 @@
                     trangThaiHT = `<span class="chua-dat">CHƯA ĐẠT (Còn thiếu ${mon.mucTieu - tongGioDaHoc} giờ)</span>`;
                 }
 
-                // 4. Vẽ nguyên cái khung môn học ra màn hình
+               
                 vungHienThi.innerHTML += `
                     <div class="mon-hoc">
                         <h3>📚 ${mon.tenMon} <button class="xoa" onclick="xoaMonHoc(${mon.id})">Xóa môn này</button></h3>
@@ -224,7 +197,7 @@
             }
         }
 
-        // Vừa vào trang web là gọi hàm vẽ ra ngay
+      
         veRaManHinh();
 
     </script>
