@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trò chơi đoán số</title>
+</head>
+<body>
+    <h1>Trò chơi đoán số của Duy</h1>
+    <p>Nếu muốn chơi lại, hãy tải lại trang (nhấn F5).</p>  
+    <script>   
+        let soBimMat = Math.floor(Math.random() * 100) + 1;    
+        let daChienThang = false; 
+        for (let luot = 1; luot <= 10; luot = luot + 1) {   
+            let cauTraLoi = prompt("Lượt " + luot + " của bạn (từ 1-100). Hãy nhập số:"); 
+            let soDuDoan = Number(cauTraLoi)
+            if (soDuDoan === soBimMat) {
+               
+                alert("Chúc mừng! Bạn đã đoán đúng!");
+                daChienThang = true; 
+                break; 
+
+            } else if (soDuDoan > soBimMat) {
+                
+                alert("Bạn đoán quá cao!");
+
+            } else if (soDuDoan < soBimMat) {
+                
+                alert("Bạn đoán quá thấp!");
+            }
+        }  
+        if (daChienThang === false) {
+            alert("Bạn đã hết lượt! Số đúng là " + soBimMat);
+        }
+
+    </script>
+</body>
+</html>
